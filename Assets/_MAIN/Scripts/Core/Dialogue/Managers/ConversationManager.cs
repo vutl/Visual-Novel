@@ -29,7 +29,7 @@ namespace DIALOGUE
             userPrompt = true;
         }
 
-        public void StartConversation(List<string> conversation)
+        public void StartConversation(List<DialogueLineData> conversation)
         {
             StopConversation(); // Stop any existing conversation before starting a new one
 
@@ -46,14 +46,17 @@ namespace DIALOGUE
             process = null;
         }
 
-        IEnumerator RunningConversation(List<string> conversation)
+        IEnumerator RunningConversation(List<DialogueLineData> conversation)
         {
             for (int i = 0; i < conversation.Count; i++)
             {
-                if (string.IsNullOrWhiteSpace(conversation[i]))
+                DialogueLineData lineData = conversation[i];
+                if (string.IsNullOrWhiteSpace(lineData.RawFormat))
                     continue; // Skip empty lines
+                dialogueSystem.ShowSpeakerName(lineData.SpeakerName, lineData.speakerColor);
+                dialogueSystem.ShowCharacterPortrait(lineData.characterSprite);
 
-                DIALOGUE_LINE line = DialogueParser.Parse(conversation[i]);
+                DIALOGUE_LINE line = DialogueParser.Parse(lineData.RawFormat);
                 // Show dialogue
                 if (line.hasDialogue)
                     yield return Line_RunDialogue(line);
@@ -66,10 +69,6 @@ namespace DIALOGUE
 
         IEnumerator Line_RunDialogue(DIALOGUE_LINE line)
         {
-            //Show or hide the speaker name if there is one present
-            if (line.hasSpeaker)
-                dialogueSystem.ShowSpeakerName(line.speaker.displayName);
-
             //Build dialogue
             yield return BuildLineSegments(line.dialogue);
 

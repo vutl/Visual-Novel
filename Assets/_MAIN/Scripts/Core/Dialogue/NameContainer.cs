@@ -13,13 +13,14 @@ namespace DIALOGUE
     {
         [SerializeField] private GameObject root;
         [SerializeField] private TextMeshProUGUI nameText;
-        public void Show(string nameToShow = "")
+        public void Show(string nameToShow = "", Color nameColor = default)
         {
             root.SetActive(true);
 
             if (nameToShow != string.Empty)
                 nameText.text = nameToShow;
-
+            if (nameColor != default)
+                nameText.color = nameColor;
         }
 
         public void Hide()

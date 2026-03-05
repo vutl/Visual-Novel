@@ -3,6 +3,7 @@ using TMPro;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.Rendering;
+using UnityEngine.UI;
 
 namespace DIALOGUE
 {
@@ -12,12 +13,15 @@ namespace DIALOGUE
         private ConversationManager conversationManager;
         private TextArchitect architect;
 
-        public static DialogueSystem instance {get; private set;}
+        public static DialogueSystem instance { get; private set; }
 
         public delegate void DialogueSystemEvent();
         public event DialogueSystemEvent onUserPrompt_Next;
 
         public bool isRunningConversation => conversationManager.isRunning;
+
+        private List<string> conversation = new List<string>();
+
 
         private void Awake()
         {
@@ -45,23 +49,33 @@ namespace DIALOGUE
             onUserPrompt_Next?.Invoke();
         }
 
-        public void ShowSpeakerName(string speakerName = "")
+        public void ShowSpeakerName(string speakerName = "", Color nameColor = default)
         {
-            if (speakerName.ToLower() != "narrator")
-                dialogueContainer.nameContainer.Show(speakerName);
+            if (string.IsNullOrEmpty(speakerName) || speakerName.ToLower() != "narrator")
+                dialogueContainer.nameContainer.Show(speakerName, nameColor);
             else
                 HideSpeakerName();
         }
         public void HideSpeakerName() => dialogueContainer.nameContainer.Hide();
-        public void Say(string speaker, string dialogue)
+
+        public void Say(List<DialogueLineData> lines)
         {
-            List<string> conversation = new List<string>() { $"{speaker}: \"{dialogue}\"" };
-            Say(conversation);
+            conversationManager.StartConversation(lines);
+        }
+        public void ShowCharacterPortrait(Sprite sprite)
+        {
+            if (sprite != null && dialogueContainer.characterPortrait != null)
+            {
+                dialogueContainer.characterPortrait.gameObject.SetActive(true);
+                dialogueContainer.characterPortrait.sprite = sprite;
+            }
+            else HideCharacterPortrait();
         }
 
-        public void Say(List<string> conversation)
+        public void HideCharacterPortrait()
         {
-            conversationManager.StartConversation(conversation);
+            if (dialogueContainer.characterPortrait != null)
+                dialogueContainer.characterPortrait.gameObject.SetActive(false);
         }
     }
 }

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ef1ffe08add19743aa99a8de18ad55f, type: 3}
+  m_Name: Main
+  m_EditorClassIdentifier: 
+  characterID: 1
+  displayName: Main
+  nameColor: {r: 1, g: 0, b: 0, a: 1}
+  expressions:
+  - expressionName: 0
+    expressionSprite: {fileID: 21300000, guid: 03fe9f03105e2ac47ba0e1df8cad8955, type: 3}
+  - expressionName: 1
+    expressionSprite: {fileID: 21300000, guid: fb55874d034b19e4cbf520acd94d72b0, type: 3}
+  - expressionName: 2
+    expressionSprite: {fileID: 0}
+  - expressionName: 3
+    expressionSprite: {fileID: 0}
+  - expressionName: 4
+    expressionSprite: {fileID: 0}

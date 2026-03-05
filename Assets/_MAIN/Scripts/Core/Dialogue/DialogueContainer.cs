@@ -1,5 +1,7 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
+using DIALOGUE.Database;
 
 namespace DIALOGUE
 {
@@ -10,5 +12,9 @@ namespace DIALOGUE
         public TextMeshProUGUI dialogueText;
 
         public NameContainer nameContainer = new NameContainer();
+        public Image characterPortrait;
+
+        public RawImage backgroundImage;
     }
+    
 }

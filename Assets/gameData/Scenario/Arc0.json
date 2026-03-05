@@ -1,0 +1,47 @@
+{
+    "SceneID": "arc0_scene1_intro",
+    "InitialBackgroundID": "bg_my_room",
+    "InitialBGM": "bgm_morning_sun",
+    "Lines": [
+        {
+            "SpeakerID": "",
+            "Expression": "",
+            "Dialogue": "Ánh nắng ban mai hắt qua khe cửa sổ, báo hiệu một ngày mới bắt đầu.",
+            "Commands": ""
+        },
+        {
+            "SpeakerID": "1",
+            "Expression": "Sleepy",
+            "Dialogue": "Oáp... Mấy giờ rồi nhỉ? Tối qua mải ngồi debug nốt module truyền thông cho con ESP32 nên ngủ quên mất.",
+            "Commands": ""
+        },
+        {
+            "SpeakerID": "",
+            "Expression": "",
+            "Dialogue": "Cạch!",
+            "Commands": "PlaySFX(door_open)"
+        },
+        {
+            "SpeakerID": "1",
+            "Expression": "Angry",
+            "Dialogue": " Cậu lại thức khuya code đấy à? Hôm nay chúng ta có lịch ôn thi Kanji N2 cơ mà!",
+            "Commands": ""
+        },
+        {
+            "SpeakerID": "1",
+            "Expression": "Normal",
+            "Dialogue": "Biết rồi, biết rồi. Tớ dậy ngay đây.",
+            "Commands": ""
+        },
+        {
+            "SpeakerID": "1",
+            "Expression": "Happy",
+            "Dialogue": "Nhanh lên nhé! Tớ đã chuẩn bị sẵn đề test rồi, không trốn được đâu.",
+            "Commands": "PlaySFX(giggle)"
+        }
+    ],
+    "OnSceneEnd": {
+        "Action": "LoadNextScene",
+        "TargetSceneID": "arc0_scene2_study"
+    }
+}

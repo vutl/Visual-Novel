@@ -14,6 +14,6 @@ public class TestDialogueFiles : MonoBehaviour
     {
         List<string> lines = FileManager.ReadTextAsset(fileToRead);
 
-        DialogueSystem.instance.Say(lines);
+        //DialogueSystem.instance.Say(lines);
     }
 }
