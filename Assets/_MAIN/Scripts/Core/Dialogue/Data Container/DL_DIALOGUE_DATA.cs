@@ -7,7 +7,7 @@ public class DL_DIALOGUE_DATA
     public List<DIALOGUE_SEGMENT> segments;
     private const string segmentIdentifierPattern = @"\{[ca]\}|\{w[ca]\s\d*\.?\d*\}";
 
-    public bool hasDialogue => segments.Count > 0;
+    public bool hasDialogue => segments != null && segments.Exists(s => !string.IsNullOrWhiteSpace(s.dialogue));
     public DL_DIALOGUE_DATA(string rawDialogue)
     {
         segments = RipSegments(rawDialogue);
@@ -15,13 +15,15 @@ public class DL_DIALOGUE_DATA
 
     public List<DIALOGUE_SEGMENT> RipSegments(string rawDialogue)
     {
+        string safeRawDialogue = rawDialogue ?? "";
+
         List<DIALOGUE_SEGMENT> segments = new List<DIALOGUE_SEGMENT>();
-        MatchCollection matches = Regex.Matches(rawDialogue, segmentIdentifierPattern);
+        MatchCollection matches = Regex.Matches(safeRawDialogue, segmentIdentifierPattern);
 
         int lastIndex = 0;
         //FIND THE FIRST OR ONLY SEGMENT IN THE FILE
         DIALOGUE_SEGMENT segment = new DIALOGUE_SEGMENT();
-        segment.dialogue = (matches.Count == 0 ? rawDialogue : rawDialogue.Substring(0, matches[0].Index));
+        segment.dialogue = (matches.Count == 0 ? safeRawDialogue : safeRawDialogue.Substring(0, matches[0].Index));
         segment.startSignal = DIALOGUE_SEGMENT.StartSignal.NONE;
         segment.signalDelay = 0;
         segments.Add(segment);
@@ -48,8 +50,8 @@ public class DL_DIALOGUE_DATA
                 float.TryParse(signalSplit[1], out segment.signalDelay);
 
             //Get the dialogue for this segment
-            int nextIndex = i + 1 < matches.Count ? matches[i + 1].Index : rawDialogue.Length;
-            segment.dialogue = rawDialogue.Substring(lastIndex + match.Length, nextIndex - (lastIndex + match.Length));
+            int nextIndex = i + 1 < matches.Count ? matches[i + 1].Index : safeRawDialogue.Length;
+            segment.dialogue = safeRawDialogue.Substring(lastIndex + match.Length, nextIndex - (lastIndex + match.Length));
             lastIndex = nextIndex;
 
             segments.Add(segment);

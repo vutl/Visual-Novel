@@ -1,0 +1,566 @@
+[
+  {
+    "SceneID": "arc0_scene1_wakeup",
+    "InitialBackgroundID": "bg_my_room_morning",
+    "InitialBGM": "bgm_peaceful_morning",
+    "SceneTitleCard": {
+      "Enabled": true,
+      "Text": "Wake Up",
+      "BackgroundColor": "#FFF7E8",
+      "TextColor": "#2B1B12",
+      "FadeDuration": 0.35,
+      "HoldDuration": 1.0
+    },
+    "Lines": [
+      {
+        "SpeakerID": 0,
+        "Name": "narrator",
+        "Expression": "",
+        "Dialogue": "(Màn hình đen)",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 2,
+        "Name": "kumiko",
+        "Expression": "Happy",
+        "Dialogue": "Anh hai, dậy đi!",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 0,
+        "Name": "narrator",
+        "Expression": "",
+        "Dialogue": "(Trong giấc mơ, âm thanh dần tan biến…)",
+        "Commands": "FadeOutVoice"
+      },
+      {
+        "SpeakerID": 0,
+        "Name": "narrator",
+        "Expression": "",
+        "Dialogue": "Buổi sớm tinh mơ, nắng non khẽ rót qua khung cửa giấy, trải một lớp vàng nhạt lên căn phòng mộc mạc. Góc phòng đặt bình sứ men ngà, ấm trà còn vương hơi ấm, lọ hoa cắm gọn gàng, bàn thấp và nệm kiểu Nhật. Trên vách treo đầy tranh đồi trụy xen kẽ thư pháp về dục vọng — nét mực vừa trang nghiêm vừa trơ trẽn.",
+        "Commands": "ShowBackground(bg_my_room_morning)"
+      },
+      {
+        "SpeakerID": 1,
+        "Name": "main",
+        "Expression": "Angry",
+        "Dialogue": "Địt mẹ đang mơ hay suýt thì… Cay con chó này vãi cứt, sáng đéo nào cũng làm phiền tao.",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 2,
+        "Name": "kumiko",
+        "Expression": "Sad",
+        "Dialogue": "Anh hai vẫn còn đang mơ ngủ hả >< Anh quên mất hôm nay ngày gì rồi sao?",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 1,
+        "Name": "main",
+        "Expression": "Angry",
+        "Dialogue": "Ừ nhỉ, hôm nay là ngày ông già trao lại quyền lực cho mình.",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 2,
+        "Name": "kumiko",
+        "Expression": "Happy",
+        "Dialogue": "Chúc mừng anh hai nha, em tin anh sẽ làm tốt chức vụ trưởng tộc!",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 1,
+        "Name": "main",
+        "Expression": "Angry",
+        "Dialogue": "Cuối cùng cũng đến ngày này, tao được trở thành trưởng tộc, rồi quyền lực cũng đến tay tao, mọi phụ nữ trong làng sẽ thành nô lệ của tao (cười tự mãn).",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 1,
+        "Name": "main",
+        "Expression": "Angry",
+        "Dialogue": "Tao sẽ dùng quyền lực của trưởng tộc để bắt ép họ, sẽ chẳng còn kẻ nào dám chê tao yếu đuối nữa.",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 2,
+        "Name": "kumiko",
+        "Expression": "Sad",
+        "Dialogue": "",
+        "Commands": ""
+      }
+    ],
+    "OnSceneEnd": {
+      "Action": "LoadNextScene",
+      "TargetSceneID": "arc0_scene2_flashback_bullied"
+    }
+  },
+  {
+    "SceneID": "arc0_scene2_flashback_bullied",
+    "InitialBackgroundID": "bg_village_past",
+    "InitialBGM": "bgm_childhood_memory",
+    "SceneTitleCard": {
+      "Enabled": true,
+      "Text": "Flashback",
+      "BackgroundColor": "#FFFFFF",
+      "TextColor": "#000000",
+      "FadeDuration": 0.35,
+      "HoldDuration": 1.0
+    },
+    "Lines": [
+      {
+        "SpeakerID": 3,
+        "Name": "kid",
+        "Expression": "Happy",
+        "Dialogue": "CHIM BÉ! CHIM BÉ!",
+        "Commands": "PlaySFX(children_laugh)"
+      },
+      {
+        "SpeakerID": 3,
+        "Name": "kid",
+        "Expression": "Happy",
+        "Dialogue": "CHIM BÉ! CHIM BÉ!",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 1,
+        "Name": "main",
+        "Expression": "Angry",
+        "Dialogue": "Từ khoảnh khắc đấy tao đã thề s-sẽ…",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 3,
+        "Name": "kid",
+        "Expression": "Happy",
+        "Dialogue": "CHIM BÉ! CHIM BÉ!",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 1,
+        "Name": "main",
+        "Expression": "Angry",
+        "Dialogue": "Địt mẹ chúng mày làm tao phân tâm đéo nghĩ hết được! Mấy con chó sẽ phải trả giá khi tao làm trưởng tộc. Hahaha",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 2,
+        "Name": "kumiko",
+        "Expression": "Happy",
+        "Dialogue": "CHIM BÉ! CHIM BÉ! ANH HAI! CHIM BÉ! CHIM BÉ!",
+        "Commands": ""
+      }
+    ],
+    "OnSceneEnd": {
+      "Action": "LoadNextScene",
+      "TargetSceneID": "arc0_scene3_walk_to_hall"
+    }
+  },
+  {
+    "SceneID": "arc0_scene3_walk_to_hall",
+    "InitialBackgroundID": "bg_village_morning_path",
+    "InitialBGM": "bgm_village_morning",
+    "SceneTitleCard": {
+      "Enabled": true,
+      "Text": "Village Path",
+      "BackgroundColor": "#FFF7E8",
+      "TextColor": "#2B1B12",
+      "FadeDuration": 0.35,
+      "HoldDuration": 1.0
+    },
+    "Lines": [
+      {
+        "SpeakerID": 2,
+        "Name": "kumiko",
+        "Expression": "Sad",
+        "Dialogue": "ANH HAI! Nãy giờ anh nghe em nói không vậy?",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 1,
+        "Name": "main",
+        "Expression": "Normal",
+        "Dialogue": "H-hả…?",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 0,
+        "Name": "narrator",
+        "Expression": "",
+        "Dialogue": "Sáng muộn. Làng nằm ôm lấy vịnh, sóng vỗ đều vào bờ kè đá. Gió mang mùi muối và rong biển phơi. Con đường lát đá dẫn dốc lên, hai bên nhà gỗ mái ngói cũ, dây đèn lồng giấy đỏ khẽ đung đưa. Xa xa núi xanh đậm, rừng tre rì rào.",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 2,
+        "Name": "kumiko",
+        "Expression": "Sad",
+        "Dialogue": "Anh… anh lại không nghe đúng không?",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 1,
+        "Name": "main",
+        "Expression": "Normal",
+        "Dialogue": "(liếc về phía chợ cá) H-hả… Ừ. Nói lại đi.",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 2,
+        "Name": "kumiko",
+        "Expression": "Sad",
+        "Dialogue": "Thở dài… Em nói lại từ đầu vậy.",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 2,
+        "Name": "kumiko",
+        "Expression": "Normal",
+        "Dialogue": "Hôm nay là Lễ Trao Quyền. Đừng làm điều cấm kị trước “Trụ”!",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 1,
+        "Name": "main",
+        "Expression": "Angry",
+        "Dialogue": "“Trụ” của làng… cái tượng lố bịch đó?",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 2,
+        "Name": "kumiko",
+        "Expression": "Normal",
+        "Dialogue": "Tên đầy đủ là Trụ Sinh Lực. Vì nó không phải chỉ để thờ. Anh nghe kỹ nhé: Trụ Sinh Lực là cọc phong ấn.",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 2,
+        "Name": "kumiko",
+        "Expression": "Normal",
+        "Dialogue": "Ngày xưa vùng vịnh này không có cá. Thuyền đi qua thì mất tích. Có cái gì đó dưới nước… Kẻ Nuốt Cọc. Đệ nhất của chúng ta đã dùng chim đóng cọc vào cổ họng nó, rồi xây cọc đá phong ấn.",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 2,
+        "Name": "kumiko",
+        "Expression": "Normal",
+        "Dialogue": "Lễ hội tiếp tế sinh lực — không phải để ăn chơi. Là nghi lễ bắn tinh trùng vào trụ hàng năm, tạo dương khí, niềm vui, sự sống… đổ vào phong ấn. Phong ấn yếu thì Kẻ Nuốt Cọc sẽ sống dậy.",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 1,
+        "Name": "main",
+        "Expression": "Angry",
+        "Dialogue": "Mày nói như mày đã sống ở thời đó rồi ấy. Nhảm nhí!",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 2,
+        "Name": "kumiko",
+        "Expression": "Sad",
+        "Dialogue": "Anh hai… làm ơn đừng nói điều đó. Nếu anh không hiểu rõ sẽ không thể làm trưởng tộc được đâu ><",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 4,
+        "Name": "fisher1",
+        "Expression": "Happy",
+        "Dialogue": "Này Kumiko-chan! Xem hôm nay anh bắt được con “lươn” to lắm nè~!",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 5,
+        "Name": "fisher2",
+        "Expression": "Happy",
+        "Dialogue": "Kumiko! Nếu em cười một cái là anh tự nguyện làm “lễ tiếp tế sinh lực” cả đêm luôn!",
+        "Commands": "PlaySFX(crowd_laugh)"
+      },
+      {
+        "SpeakerID": 2,
+        "Name": "kumiko",
+        "Expression": "Normal",
+        "Dialogue": "Nghi lễ này sẽ quyết định Người Giữ Trụ đời mới. Trưởng tộc chịu trách nhiệm với phong ấn. Phong ấn đang yếu dần…",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 1,
+        "Name": "main",
+        "Expression": "Angry",
+        "Dialogue": "Đây chính là thời khắc của ta… (cười nham hiểm)",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 3,
+        "Name": "kid",
+        "Expression": "Happy",
+        "Dialogue": "Ơ thằng chim bé kìa! Sao lại trao quyền lực cho thằng chim bé nhỉ hahaha. Mày làm trưởng tộc thì cho tao mượn Kumiko-chan nha!",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 1,
+        "Name": "main",
+        "Expression": "Angry",
+        "Dialogue": "Shhh! Câm mẹ mồm vào thằng chó, mày chờ đấy",
+        "Commands": ""
+      }
+    ],
+    "OnSceneEnd": {
+      "Action": "LoadNextScene",
+      "TargetSceneID": "arc0_scene4_ceremony_hall"
+    }
+  },
+  {
+    "SceneID": "arc0_scene4_ceremony_hall",
+    "InitialBackgroundID": "bg_hall_ceremony",
+    "InitialBGM": "bgm_tense_ceremony",
+    "SceneTitleCard": {
+      "Enabled": true,
+      "Text": "Ceremony Hall",
+      "BackgroundColor": "#F3F0EA",
+      "TextColor": "#111111",
+      "FadeDuration": 0.35,
+      "HoldDuration": 1.0
+    },
+    "Lines": [
+      {
+        "SpeakerID": 6,
+        "Name": "villager",
+        "Expression": "Normal",
+        "Dialogue": "Hôm nay trao quyền thật à? Thằng con trai lớn mà chẳng ra hồn.",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 6,
+        "Name": "villager",
+        "Expression": "Angry",
+        "Dialogue": "Trao cho thằng chim bé thì làng mình tiêu chắc.",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 1,
+        "Name": "main",
+        "Expression": "Angry",
+        "Dialogue": "Đông đủ thật. Lũ chó này, tụi mày cười đi. Lúc tao lên, tụi mày sẽ quỳ hết dưới chân tao. Tao sẽ bắt từng con đàn bà phải phục vụ tao, liếm từ đầu đến chân, rên rỉ van xin…",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 2,
+        "Name": "kumiko",
+        "Expression": "Sad",
+        "Dialogue": "Anh hai… bình tĩnh đi mà. Hôm nay là ngày trọng đại. Đừng để giận dữ lấn át. Hãy nghĩ đến làng, đến cha… đến em nữa.",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 1,
+        "Name": "main",
+        "Expression": "Angry",
+        "Dialogue": "Im mẹ mồm đi con đĩ. Mày biết cái lồn gì mà lên tiếng? Tao là trưởng nam, quyền lực phải thuộc về tao.",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 2,
+        "Name": "kumiko",
+        "Expression": "Sad",
+        "Dialogue": "Anh… anh đừng nói em như thế! Em chỉ muốn gia đình mình hòa thuận… Em chưa bao giờ tranh giành gì với anh cả!",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 0,
+        "Name": "narrator",
+        "Expression": "",
+        "Dialogue": "(Trống lễ tùng… tùng… tùng… vang ba tiếng chậm rãi)",
+        "Commands": "PlaySFX(ceremony_drum)"
+      },
+      {
+        "SpeakerID": 7,
+        "Name": "father",
+        "Expression": "Angry",
+        "Dialogue": "Hôm nay là ngày trọng đại của làng ta! Ta đã già! Ta không thể gánh mãi!",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 7,
+        "Name": "father",
+        "Expression": "Angry",
+        "Dialogue": "Người kế nhiệm là—Kumiko!!!",
+        "Commands": "ShockEffect"
+      },
+      {
+        "SpeakerID": 0,
+        "Name": "narrator",
+        "Expression": "",
+        "Dialogue": "(Cả Hall nổ tung trong tiếng ồn ào)",
+        "Commands": "PlaySFX(crowd_shock)"
+      },
+      {
+        "SpeakerID": 2,
+        "Name": "kumiko",
+        "Expression": "Surprised",
+        "Dialogue": "Hả…?! Cha… cha nói gì vậy? Con không thể! Sao lại là con?! Anh hai mới là trưởng nam!",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 1,
+        "Name": "main",
+        "Expression": "Angry",
+        "Dialogue": "Cái đéo gì vậy ông già?! Tao là trưởng nam! Mấy con đàn bà phải quỳ dưới chân tao, mút cặc tao, để tao đụ chúng đến chết! Địt mẹ, chúng mày cướp hết của tao rồi!",
+        "Commands": "ShakeScreen"
+      },
+      {
+        "SpeakerID": 7,
+        "Name": "father",
+        "Expression": "Angry",
+        "Dialogue": "Mày yếu! Biến thái, yếu sinh lý, chim bé—mày làm tao nhục trước cả làng!",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 2,
+        "Name": "kumiko",
+        "Expression": "Sad",
+        "Dialogue": "Cha… xin cha đừng! Đừng nói anh hai như thế! Con từ chối, hãy trao cho anh hai đi!",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 1,
+        "Name": "main",
+        "Expression": "Angry",
+        "Dialogue": "Hay lắm ông già… Tao sẽ khiến cả làng này hối hận.",
+        "Commands": ""
+      }
+    ],
+    "OnSceneEnd": {
+      "Action": "LoadNextScene",
+      "TargetSceneID": "arc0_scene5_invasion"
+    }
+  },
+  {
+    "SceneID": "arc0_scene5_invasion",
+    "InitialBackgroundID": "bg_hall_chaos",
+    "InitialBGM": "bgm_war_invasion",
+    "SceneTitleCard": {
+      "Enabled": true,
+      "Text": "Invasion",
+      "BackgroundColor": "#2B0000",
+      "TextColor": "#FFFFFF",
+      "FadeDuration": 0.25,
+      "HoldDuration": 0.9
+    },
+    "Lines": [
+      {
+        "SpeakerID": 1,
+        "Name": "main",
+        "Expression": "Angry",
+        "Dialogue": "Đủ rồi… Địt mẹ chúng mày hết! Tao giết! Ông già, mày chết trước! Rồi đến mày, Kumiko, con đĩ cướp quyền của tao!",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 2,
+        "Name": "kumiko",
+        "Expression": "Sad",
+        "Dialogue": "Anh hai! Đừng! Cha là cha anh, em là em anh mà! Anh muốn giết gia đình mình thật sao?!",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 0,
+        "Name": "narrator",
+        "Expression": "",
+        "Dialogue": "(Đột nhiên cửa Hall vỡ tan, khói bụi mù mịt, tiếng thép va chạm, tiếng hét man rợ)",
+        "Commands": "PlaySFX(door_break) + ShakeScreenHard"
+      },
+      {
+        "SpeakerID": 8,
+        "Name": "vellust_soldier",
+        "Expression": "Angry",
+        "Dialogue": "Bọn tao là quân xâm lược từ đế quốc Vellust! Giết hết đàn ông! Bắt sống đàn bà! Chúng sẽ thành nô lệ tình dục!",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 7,
+        "Name": "father",
+        "Expression": "Angry",
+        "Dialogue": "Chuẩn bị chiến đấu! Bảo vệ phụ nữ và Trụ! Tao sẽ dẫn đầu!",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 0,
+        "Name": "narrator",
+        "Expression": "",
+        "Dialogue": "(Cảnh chuyển nhanh – Làng cháy, phụ nữ bị làm nhục, máu me, tiếng khóc thảm thiết)",
+        "Commands": "TransitionFastCut"
+      },
+      {
+        "SpeakerID": 9,
+        "Name": "hera",
+        "Expression": "Angry",
+        "Dialogue": "Dòng dõi nô lệ thì cần mẹ gì nối tiếp? Mạng già khốn nạn của mày chẳng đáng một xu.",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 0,
+        "Name": "narrator",
+        "Expression": "",
+        "Dialogue": "(SFX: Vút! Máu bắn tung tóe)",
+        "Commands": "PlaySFX(sword_slash) + BloodSplash"
+      },
+      {
+        "SpeakerID": 2,
+        "Name": "kumiko",
+        "Expression": "Sad",
+        "Dialogue": "CHA!!! KHÔÔÔÔNG!!! Cha ơi!!!",
+        "Commands": "ShakeScreen + PlaySFX(scream)"
+      },
+      {
+        "SpeakerID": 9,
+        "Name": "hera",
+        "Expression": "Surprised",
+        "Dialogue": "Ngươi… giống con gái ta quá… Con bé này sẽ là vật sở hữu riêng của ta.",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 10,
+        "Name": "astrid",
+        "Expression": "Angry",
+        "Dialogue": "Liếm đi, thằng chó! Liếm lồn tao để xem mày có kỹ năng nào không!",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 10,
+        "Name": "astrid",
+        "Expression": "Angry",
+        "Dialogue": "Cái đéo gì thế này?! Con cặc bé như con giun, ngắn như ngón tay út?! Kinh tởm!",
+        "Commands": "PlaySFX(crowd_laugh_cruel)"
+      },
+      {
+        "SpeakerID": 1,
+        "Name": "main",
+        "Expression": "Angry",
+        "Dialogue": "Địt mẹ… tất cả mất hết rồi. Tao sẽ sống, tao sẽ mạnh hơn, tao sẽ trả thù bằng cách đụ và giết hết chúng mày—đặc biệt con khốn Hera và con đĩ Astrid!",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 0,
+        "Name": "narrator",
+        "Expression": "",
+        "Dialogue": "(Thùng gỗ bị ném xuống biển. Màn hình tối dần…)",
+        "Commands": "FadeToBlack"
+      },
+      {
+        "SpeakerID": 0,
+        "Name": "narrator",
+        "Expression": "",
+        "Dialogue": "(CUT TO BLACK)",
+        "Commands": ""
+      },
+      {
+        "SpeakerID": 0,
+        "Name": "narrator",
+        "Expression": "",
+        "Dialogue": "Nhảy sang Arc 1 - Arc Tàu cướp biển",
+        "Commands": ""
+      }
+    ],
+    "OnSceneEnd": {
+      "Action": "LoadNextArc",
+      "TargetArc": "arc1_pirate_ship"
+    }
+  }
+]

@@ -1,12 +1,9 @@
-using System.Text.RegularExpressions;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 namespace DIALOGUE
 {
     public class DialogueParser
     {
-        private const string commandRegexPattern = @"\w*[^\s]\(";
         public static DIALOGUE_LINE Parse(string rawLine)
         {
             Debug.Log($"Parsing line: {rawLine}");
@@ -18,9 +15,14 @@ namespace DIALOGUE
             return new DIALOGUE_LINE(speaker, dialogue, commands);
         }
 
-        private static (string, string, string) RipContent(string rawLine)
+        private static (string speaker, string dialogue, string commands) RipContent(string rawLine)
         {
-            string speaker = "", dialogue = "", commands = "";
+            if (string.IsNullOrWhiteSpace(rawLine))
+                return ("", "", "");
+
+            string speaker = "";
+            string dialogue = "";
+            string commands = "";
 
             int dialogueStart = -1;
             int dialogueEnd = -1;
@@ -30,44 +32,37 @@ namespace DIALOGUE
             {
                 char current = rawLine[i];
                 if (current == '\\')
-                    isEscaped = !isEscaped; // Toggle escape state
+                {
+                    isEscaped = !isEscaped;
+                }
                 else if (current == '"' && !isEscaped)
                 {
                     if (dialogueStart == -1)
                         dialogueStart = i;
-                    else if (dialogueEnd == -1)
+                    else
+                    {
                         dialogueEnd = i;
+                        break;
+                    }
                 }
                 else
-                    isEscaped = false; // Reset escape state for other characters
+                {
+                    isEscaped = false;
+                }
             }
 
-            //Identify Command Pattern
-            Regex commandRegex = new Regex(commandRegexPattern);
-            Match match = commandRegex.Match(rawLine);
-            int commandStart = -1;
-            if (match.Success)
+            // Parse canonical format: speaker "dialogue" commands
+            if (dialogueStart != -1 && dialogueEnd != -1 && dialogueEnd > dialogueStart)
             {
-                commandStart = match.Index;
-
-                if (dialogueStart == -1 && dialogueEnd == -1)
-                    return ("", "", rawLine.Trim());
-            }
-
-            //If we are here then we either have dialogue or a multi word argument in a command. Figure out if this is dialogue.
-            if (dialogueStart != -1 && dialogueEnd != -1 && (commandStart == -1 || commandStart > dialogueEnd))
-            {
-                //we know that we have valid dialogue
                 speaker = rawLine.Substring(0, dialogueStart).Trim();
                 dialogue = rawLine.Substring(dialogueStart + 1, dialogueEnd - dialogueStart - 1).Replace("\\\"", "\"");
-                if (commandStart != -1)
-                    commands = rawLine.Substring(commandStart).Trim();
+                commands = rawLine.Substring(dialogueEnd + 1).Trim();
 
+                return (speaker, dialogue, commands);
             }
-            else if (commandStart != -1 && dialogueStart > commandStart)
-                commands = rawLine;
-            else
-                speaker = rawLine;
+
+            // No dialogue quotes => treat as command-only line.
+            commands = rawLine.Trim();
 
             return (speaker, dialogue, commands);
         }
