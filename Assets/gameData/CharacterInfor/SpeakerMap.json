@@ -1,0 +1,59 @@
+{
+  "Speakers": [
+    {
+      "SpeakerID": "0",
+      "DisplayName": "narrator",
+      "HideNameBox": true
+    },
+    {
+      "SpeakerID": "1",
+      "DisplayName": "main",
+      "HideNameBox": false
+    },
+    {
+      "SpeakerID": "2",
+      "DisplayName": "kumiko",
+      "HideNameBox": false
+    },
+    {
+      "SpeakerID": "3",
+      "DisplayName": "Bọn trẻ con trong làng",
+      "HideNameBox": false
+    },
+    {
+      "SpeakerID": "4",
+      "DisplayName": "fisher1",
+      "HideNameBox": false
+    },
+    {
+      "SpeakerID": "5",
+      "DisplayName": "fisher2",
+      "HideNameBox": false
+    },
+    {
+      "SpeakerID": "6",
+      "DisplayName": "villager",
+      "HideNameBox": false
+    },
+    {
+      "SpeakerID": "7",
+      "DisplayName": "father",
+      "HideNameBox": false
+    },
+    {
+      "SpeakerID": "8",
+      "DisplayName": "vellust_soldier",
+      "HideNameBox": false
+    },
+    {
+      "SpeakerID": "9",
+      "DisplayName": "hera",
+      "HideNameBox": false
+    },
+    {
+      "SpeakerID": "10",
+      "DisplayName": "astrid",
+      "HideNameBox": false
+    }
+  ]
+}

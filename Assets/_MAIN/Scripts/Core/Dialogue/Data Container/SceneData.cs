@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using DIALOGUE.Database;
 using UnityEngine;
 
 [System.Serializable]
@@ -38,17 +37,25 @@ public class SceneEndData
     public string TargetArc;
 }
 
+public enum CharacterDisplayMode
+{
+    None,
+    Single,
+    Group
+}
+
 [System.Serializable]
 public class DialogueLineData
 {
     public string SpeakerID;
-    public string Name;
     public string SpeakerName;
     public string Expression;
     public string Dialogue;
     public string Commands;
     public Color speakerColor = Color.white;
     public Sprite characterSprite;
+    public CharacterDisplayMode characterDisplayMode = CharacterDisplayMode.None;
+    public List<Sprite> groupCharacterSprites = new List<Sprite>();
     public string RawFormat
     {
         get
@@ -75,6 +82,4 @@ public class DialogueLineData
             return result.Trim();
         }
     }
-
-
 }

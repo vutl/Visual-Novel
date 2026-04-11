@@ -1,12 +1,15 @@
 using UnityEngine;
 using TMPro;
 using System.Collections;
+using System.Collections.Generic;
 
 public class TextArchitect
 {
     private TextMeshProUGUI tmpro_ui;
     private TextMeshPro tmpro_world;
     public TMP_Text tmpro => tmpro_ui != null ? tmpro_ui : tmpro_world;
+    private readonly Vector4 baseMargin;
+    private Vector4 runtimeMarginOffset = new Vector4(0f, 0f, 220f, 0f);
 
     public string currentText => tmpro.text;
     public string targetText { get; private set; } = "";
@@ -31,10 +34,12 @@ public class TextArchitect
     public TextArchitect(TextMeshProUGUI tmpro_ui)
     {
         this.tmpro_ui = tmpro_ui;
+        baseMargin = tmpro.margin;
     }
     public TextArchitect(TextMeshPro tmpro_world)
     {
         this.tmpro_world = tmpro_world;
+        baseMargin = tmpro.margin;
     }
 
     /// <summary>
@@ -45,6 +50,7 @@ public class TextArchitect
     /// <returns></returns>
     public Coroutine Build(string text)
     {
+        ApplyConfiguredMargin();
         preText = "";
         targetText = text;
 
@@ -62,6 +68,7 @@ public class TextArchitect
     /// <returns></returns>
     public Coroutine Append(string text)
     {
+        ApplyConfiguredMargin();
         preText = tmpro.text;
         targetText = text;
 
@@ -118,6 +125,129 @@ public class TextArchitect
         }
         Stop();
         OnComplete();
+    }
+
+    public List<string> Paginate(string text, bool append = false)
+    {
+        string safeText = text ?? "";
+        string prefix = append ? currentText : "";
+        if (safeText.Length == 0)
+            return new List<string> { prefix };
+
+        string originalText = tmpro.text;
+        int originalMaxVisibleCharacters = tmpro.maxVisibleCharacters;
+        TextOverflowModes originalOverflowMode = tmpro.overflowMode;
+        int originalPageToDisplay = tmpro.pageToDisplay;
+        Vector4 originalMargin = tmpro.margin;
+
+        List<string> pages = new List<string>();
+        string remainingText = safeText;
+        bool firstPage = true;
+
+        ApplyConfiguredMargin();
+        tmpro.overflowMode = TextOverflowModes.Page;
+        tmpro.pageToDisplay = 1;
+        tmpro.maxVisibleCharacters = int.MaxValue;
+
+        while (remainingText.Length > 0)
+        {
+            string pagePrefix = firstPage ? prefix : "";
+            int fitCount = FindLargestFittingCharacterCount(pagePrefix, remainingText);
+
+            if (fitCount <= 0)
+            {
+                fitCount = Mathf.Min(remainingText.Length, 1);
+            }
+
+            int splitIndex = FindNaturalBreakIndex(remainingText, fitCount);
+            if (splitIndex <= 0)
+                splitIndex = fitCount;
+
+            string pageChunk = remainingText.Substring(0, splitIndex).TrimEnd();
+            if (pageChunk.Length == 0)
+            {
+                splitIndex = fitCount;
+                pageChunk = remainingText.Substring(0, splitIndex);
+            }
+
+            pages.Add(pagePrefix + pageChunk);
+            remainingText = remainingText.Substring(splitIndex).TrimStart();
+            firstPage = false;
+        }
+
+        tmpro.text = originalText;
+        tmpro.maxVisibleCharacters = originalMaxVisibleCharacters;
+        tmpro.overflowMode = originalOverflowMode;
+        tmpro.pageToDisplay = originalPageToDisplay;
+        tmpro.margin = originalMargin;
+        tmpro.ForceMeshUpdate();
+
+        return pages;
+    }
+
+    private void ApplyConfiguredMargin()
+    {
+        tmpro.margin = baseMargin + runtimeMarginOffset;
+    }
+
+    private int FindLargestFittingCharacterCount(string prefix, string remainingText)
+    {
+        int low = 1;
+        int high = remainingText.Length;
+        int bestFit = 0;
+
+        while (low <= high)
+        {
+            int mid = (low + high) / 2;
+            string candidate = prefix + remainingText.Substring(0, mid);
+
+            if (FitsInSinglePage(candidate))
+            {
+                bestFit = mid;
+                low = mid + 1;
+            }
+            else
+            {
+                high = mid - 1;
+            }
+        }
+
+        return bestFit;
+    }
+
+    private bool FitsInSinglePage(string candidate)
+    {
+        tmpro.text = candidate;
+        tmpro.ForceMeshUpdate();
+
+        return tmpro.textInfo.pageCount <= 1;
+    }
+
+    private int FindNaturalBreakIndex(string text, int maxLength)
+    {
+        if (maxLength >= text.Length)
+            return text.Length;
+
+        int lowerBound = Mathf.Max(1, maxLength - Mathf.Min(80, maxLength / 3));
+
+        for (int i = maxLength; i >= lowerBound; i--)
+        {
+            if (IsPreferredBreakChar(text[i - 1]))
+                return i;
+        }
+
+        for (int i = maxLength; i >= lowerBound; i--)
+        {
+            if (char.IsWhiteSpace(text[i - 1]))
+                return i;
+        }
+
+        return maxLength;
+    }
+
+    private bool IsPreferredBreakChar(char c)
+    {
+        return c == '.' || c == '!' || c == '?' || c == ',' || c == ';' || c == ':' || c == '…';
     }
 
     private void Prepare()

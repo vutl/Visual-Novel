@@ -1,28 +1,56 @@
-using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using DIALOGUE;
 using DIALOGUE.Database;
+using UnityEngine;
 
 public class SceneRunner : MonoBehaviour
 {
+    [System.Serializable]
+    private class SpeakerMapData
+    {
+        public List<SpeakerMapEntry> Speakers = new List<SpeakerMapEntry>();
+
+        public SpeakerMapEntry GetByID(string speakerID)
+        {
+            if (string.IsNullOrWhiteSpace(speakerID) || Speakers == null)
+                return null;
+
+            return Speakers.FirstOrDefault(s => s.SpeakerID == speakerID);
+        }
+    }
+
+    [System.Serializable]
+    private class SpeakerMapEntry
+    {
+        public string SpeakerID = "";
+        public string DisplayName = "";
+        public bool HideNameBox = false;
+    }
+
+    private static readonly string SpeakerMapFilePath = Path.Combine(Application.dataPath, "gameData", "CharacterInfor", "SpeakerMap.json");
+
     [Header("Data Input")]
     public TextAsset sceneJsonFile;
     public string targetSceneID = "";
 
-    [Header("Database (Tạm thời)")]
+    [Header("Database (Tam thoi)")]
     public List<CharacterSO> characterDatabase = new List<CharacterSO>();
+    public List<CharacterGroupSO> characterGroupDatabase = new List<CharacterGroupSO>();
 
     private SceneData.SceneDataCollection cachedCollection;
+    private SpeakerMapData cachedSpeakerDatabase;
     private SceneData currentSceneData;
 
-    void Start()
+    private void Start()
     {
         if (sceneJsonFile == null)
             return;
 
+        CacheSpeakerDatabase();
         CacheSceneCollection();
         if (cachedCollection == null || cachedCollection.Scenes == null || cachedCollection.Scenes.Count == 0)
         {
@@ -45,6 +73,8 @@ public class SceneRunner : MonoBehaviour
     {
         if (cachedCollection == null)
             CacheSceneCollection();
+        if (cachedSpeakerDatabase == null)
+            CacheSpeakerDatabase();
 
         currentSceneData = GetSceneByID(sceneID);
         if (currentSceneData == null)
@@ -117,6 +147,28 @@ public class SceneRunner : MonoBehaviour
         }
     }
 
+    private void CacheSpeakerDatabase()
+    {
+        if (cachedSpeakerDatabase != null)
+            return;
+
+        cachedSpeakerDatabase = new SpeakerMapData();
+
+        if (!File.Exists(SpeakerMapFilePath))
+        {
+            Debug.LogWarning($"Speaker map file not found at path: {SpeakerMapFilePath}");
+            return;
+        }
+
+        string rawJson = File.ReadAllText(SpeakerMapFilePath);
+        if (string.IsNullOrWhiteSpace(rawJson))
+            return;
+
+        SpeakerMapData parsedData = JsonUtility.FromJson<SpeakerMapData>(rawJson);
+        if (parsedData != null && parsedData.Speakers != null)
+            cachedSpeakerDatabase = parsedData;
+    }
+
     private List<DialogueLineData> BuildRuntimeLines(SceneData sceneData)
     {
         List<DialogueLineData> linesToPlay = new List<DialogueLineData>();
@@ -127,25 +179,49 @@ public class SceneRunner : MonoBehaviour
         {
             DialogueLineData newLine = new DialogueLineData
             {
+                SpeakerID = lineData.SpeakerID,
                 Dialogue = lineData.Dialogue,
                 Commands = lineData.Commands,
                 Expression = lineData.Expression
             };
 
-            // New schema: explicit Name in JSON wins.
-            if (!string.IsNullOrWhiteSpace(lineData.Name))
+            SpeakerMapEntry speakerEntry = GetSpeakerByID(lineData.SpeakerID);
+            if (speakerEntry != null && !speakerEntry.HideNameBox)
+                newLine.SpeakerName = speakerEntry.DisplayName;
+
+            if (!string.IsNullOrWhiteSpace(lineData.SpeakerID))
             {
-                newLine.SpeakerName = lineData.Name;
-            }
-            // Old/new schema fallback: map SpeakerID to CharacterSO.
-            else if (!string.IsNullOrWhiteSpace(lineData.SpeakerID))
-            {
-                CharacterSO character = GetCharacterByID(lineData.SpeakerID);
-                if (character != null)
+                CharacterExpressionType expression = GetExpressionConvertedByString(newLine.Expression);
+
+                CharacterGroupSO characterGroup = GetCharacterGroupByID(lineData.SpeakerID);
+                if (characterGroup != null)
                 {
-                    newLine.SpeakerName = character.displayName;
-                    newLine.speakerColor = character.nameColor;
-                    newLine.characterSprite = character.GetSprite(GetExpressionConvertedByString(newLine.Expression));
+                    if (string.IsNullOrWhiteSpace(newLine.SpeakerName) && (speakerEntry == null || !speakerEntry.HideNameBox))
+                        newLine.SpeakerName = characterGroup.displayName;
+
+                    newLine.speakerColor = characterGroup.nameColor;
+                    newLine.groupCharacterSprites = characterGroup
+                        .GetSprites(expression)
+                        .Where(sprite => sprite != null)
+                        .ToList();
+
+                    if (newLine.groupCharacterSprites.Count > 0)
+                        newLine.characterDisplayMode = CharacterDisplayMode.Group;
+                }
+                else
+                {
+                    CharacterSO character = GetCharacterByID(lineData.SpeakerID);
+                    if (character != null)
+                    {
+                        if (string.IsNullOrWhiteSpace(newLine.SpeakerName) && (speakerEntry == null || !speakerEntry.HideNameBox))
+                            newLine.SpeakerName = character.displayName;
+
+                        newLine.speakerColor = character.nameColor;
+                        newLine.characterSprite = character.GetSprite(expression);
+
+                        if (newLine.characterSprite != null)
+                            newLine.characterDisplayMode = CharacterDisplayMode.Single;
+                    }
                 }
             }
 
@@ -183,37 +259,53 @@ public class SceneRunner : MonoBehaviour
         if (string.IsNullOrWhiteSpace(rawJson))
             return rawJson;
 
-        // Converts numeric SpeakerID to string so JsonUtility can parse both old and new schemas.
         return Regex.Replace(rawJson, "\"SpeakerID\"\\s*:\\s*(\\d+)", "\"SpeakerID\": \"$1\"");
     }
 
-    // Hàm hỗ trợ tìm kiếm nhân vật trong Database
+    private SpeakerMapEntry GetSpeakerByID(string speakerID)
+    {
+        if (cachedSpeakerDatabase == null)
+            CacheSpeakerDatabase();
+
+        return cachedSpeakerDatabase?.GetByID(speakerID);
+    }
+
     private CharacterSO GetCharacterByID(string targetID)
     {
+        if (string.IsNullOrWhiteSpace(targetID))
+            return null;
+
         foreach (CharacterSO character in characterDatabase)
         {
-            if (character.characterID == targetID)
-            {
+            if (character != null && character.characterID == targetID)
                 return character;
-            }
         }
+
         return null;
     }
+
+    private CharacterGroupSO GetCharacterGroupByID(string targetID)
+    {
+        if (string.IsNullOrWhiteSpace(targetID))
+            return null;
+
+        foreach (CharacterGroupSO characterGroup in characterGroupDatabase)
+        {
+            if (characterGroup != null && characterGroup.speakerID == targetID)
+                return characterGroup;
+        }
+
+        return null;
+    }
+
     private CharacterExpressionType GetExpressionConvertedByString(string expressionStr)
     {
-        if(expressionStr == "Normal")
+        if (string.IsNullOrWhiteSpace(expressionStr))
             return CharacterExpressionType.Normal;
-        else if(expressionStr == "Happy")
-            return CharacterExpressionType.Happy;
-        else if(expressionStr == "Sad")
-            return CharacterExpressionType.Sad;
-        else if(expressionStr == "Angry")
-            return CharacterExpressionType.Angry;
-        else if(expressionStr == "Surprised")
-            return CharacterExpressionType.Surprised;
-        else if(expressionStr == "Sleepy")
-            return CharacterExpressionType.Sleepy;
-        else
-            return CharacterExpressionType.Normal; // Mặc định nếu không khớp
+
+        if (System.Enum.TryParse(expressionStr.Trim(), true, out CharacterExpressionType parsedExpression))
+            return parsedExpression;
+
+        return CharacterExpressionType.Normal;
     }
 }

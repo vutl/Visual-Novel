@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
@@ -13,6 +14,8 @@ namespace DIALOGUE
 
         public NameContainer nameContainer = new NameContainer();
         public Image characterPortrait;
+        public GameObject groupCharacterRoot;
+        public List<Image> groupCharacterPortraits = new List<Image>();
 
         public RawImage backgroundImage;
     }

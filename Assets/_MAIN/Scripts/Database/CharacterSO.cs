@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace DIALOGUE.Database
 {
@@ -10,41 +10,68 @@ namespace DIALOGUE.Database
         Sad,
         Angry,
         Surprised,
-        Sleepy
-        // Thêm các biểu cảm khác nếu cần
+        Sleepy,
+        Serious,
+        Blank,
+        Shy
     }
+
     [System.Serializable]
     public struct CharacterExpression
     {
-        public CharacterExpressionType expressionName; // VD: "Normal", "Happy", "Sad"
+        public CharacterExpressionType expressionName;
         public Sprite expressionSprite;
     }
 
     [CreateAssetMenu(fileName = "New Character", menuName = "Visual Novel/Character SO")]
     public class CharacterSO : ScriptableObject
     {
-        public string characterID; // VD: "char_main_01" (Dùng để tra cứu ngầm)
-        public string displayName; // VD: "Dương" (Hiện lên NameContainer)
+        public string characterID;
+        public string displayName;
         public Color nameColor = Color.white;
 
         [Header("Sprites")]
         public List<CharacterExpression> expressions = new List<CharacterExpression>();
 
-        // Hàm hỗ trợ lấy Sprite theo tên cảm xúc
         public Sprite GetSprite(CharacterExpressionType expression)
         {
-            foreach (var exp in expressions)
+            Sprite sprite = GetExactSprite(expression);
+            if (sprite != null)
+                return sprite;
+
+            if (expression != CharacterExpressionType.Normal)
             {
-                if (exp.expressionName == expression)
+                sprite = GetExactSprite(CharacterExpressionType.Normal);
+                if (sprite != null)
+                    return sprite;
+            }
+
+            foreach (CharacterExpression exp in expressions)
+            {
+                if (exp.expressionSprite != null)
                     return exp.expressionSprite;
             }
-            return null; // Trả về null nếu không tìm thấy
+
+            return null;
         }
+
         public string GetNameByID(string targetID)
         {
             if (characterID == targetID)
                 return displayName;
-            return null; // Trả về null nếu không tìm thấy
+
+            return null;
+        }
+
+        private Sprite GetExactSprite(CharacterExpressionType expression)
+        {
+            foreach (CharacterExpression exp in expressions)
+            {
+                if (exp.expressionName == expression)
+                    return exp.expressionSprite;
+            }
+
+            return null;
         }
     }
 }

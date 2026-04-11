@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94b3d11d0ed94ec28ec0c7f0ba2042f7, type: 3}
+  m_Name: KidsGroup
+  m_EditorClassIdentifier: 
+  speakerID: 3
+  displayName: Bọn trẻ con trong làng
+  nameColor: {r: 1, g: 1, b: 1, a: 1}
+  expressions:
+  - expressionName: 1
+    expressionSprites:
+    - {fileID: 21300000, guid: 5de6dd87bdc811440b81fcd5a263ba02, type: 3}
+    - {fileID: 21300000, guid: e4ff73b6411802d4f98256c5283c1b72, type: 3}
+    - {fileID: 21300000, guid: 1040d817abe39344c847b82735a3f011, type: 3}

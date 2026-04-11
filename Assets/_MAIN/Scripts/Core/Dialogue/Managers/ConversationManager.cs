@@ -52,7 +52,7 @@ namespace DIALOGUE
                 if (string.IsNullOrWhiteSpace(lineData.RawFormat))
                     continue; // Skip empty lines
                 dialogueSystem.ShowSpeakerName(lineData.SpeakerName, lineData.speakerColor);
-                dialogueSystem.ShowCharacterPortrait(lineData.characterSprite);
+                dialogueSystem.ShowCharacterDisplay(lineData);
 
                 DIALOGUE_LINE line = DialogueParser.Parse(lineData.RawFormat);
                 // Show dialogue
@@ -219,26 +219,31 @@ namespace DIALOGUE
 
         IEnumerator BuildDialogue(string dialogue, bool append = false)
         {
-            //Build a dialogue
-            if (!append)
-                architect.Build(dialogue);
-            else
-                architect.Append(dialogue);
+            List<string> pages = architect.Paginate(dialogue, append);
 
-            //Wait for the dialogue to complete
-            while (architect.isBuilding)
+            for (int pageIndex = 0; pageIndex < pages.Count; pageIndex++)
             {
-                if (userPrompt)
+                architect.Build(pages[pageIndex]);
+
+                while (architect.isBuilding)
                 {
-                    if (!architect.hurryUp)
-                        architect.hurryUp = true; // Set hurry up to true if user prompts
-                    else
-                        architect.ForceComplete(); // Force complete if already hurrying up
+                    if (userPrompt)
+                    {
+                        if (!architect.hurryUp)
+                            architect.hurryUp = true; // Set hurry up to true if user prompts
+                        else
+                            architect.ForceComplete(); // Force complete if already hurrying up
 
-                    userPrompt = false; // Reset user prompt
-
+                        userPrompt = false; // Reset user prompt
+                    }
+                    yield return null; // Wait for the next frame
                 }
-                yield return null; // Wait for the next frame
+
+                if (pageIndex < pages.Count - 1)
+                {
+                    yield return WaitForUserInput();
+                    architect.tmpro.pageToDisplay = 1;
+                }
             }
         }
 
